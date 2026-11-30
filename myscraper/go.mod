@@ -1,6 +1,6 @@
 module github.com/azuki774/myscrapers/myscraper
 
-go 1.25.0
+go 1.26.0
 
 require (
 	github.com/aws/aws-sdk-go-v2 v1.41.12
@@ -8,7 +8,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/credentials v1.19.22
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.103.2
 	github.com/mxschmitt/playwright-go v0.6201.0
-	golang.org/x/net v0.55.0
+	golang.org/x/net v0.62.0
 )
 
 require (
