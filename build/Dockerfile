@@ -8,7 +8,7 @@
 #     -H "Authorization: Bearer ${token}" \
 #     -H 'Accept: application/vnd.docker.distribution.manifest.list.v2+json' \
 #     | grep -i docker-content-digest
-ARG GO_BASE=golang:1.25-bookworm@sha256:a1ae6b6c564f3e0072d70081036827a2705dbcf6b38aaa6d97f5de97fe9abdb4
+ARG GO_BASE=golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
 ARG RUNTIME_BASE=debian:bookworm-slim@sha256:0104b334637a5f19aa9c983a91b54c89887c0984081f2068983107a6f6c21eeb
 
 FROM ${GO_BASE} AS builder
@@ -47,6 +47,7 @@ FROM ${RUNTIME_BASE} AS runtime
 # NOT pinned so `apt-get upgrade` can roll forward with Debian
 # security updates; only the base image is digest-pinned.
 RUN apt-get update && \
+    apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
       ca-certificates \
       chromium \
