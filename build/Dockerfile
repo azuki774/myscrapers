@@ -41,11 +41,17 @@ RUN go run github.com/mxschmitt/playwright-go/cmd/playwright@v0.6201.0 --version
 
 FROM ${RUNTIME_BASE} AS runtime
 
+# Bump APT_REFRESH to force the apt layer below to re-run: the base image is
+# digest-pinned, so without a changed input Docker would reuse a cached layer
+# and the image would miss newer bookworm-security fixes (the 2026-12-10
+# rebuild picks up libc6 2.36-9+deb12u15 for CVE-2026-136270 and
+# dbus 1.14.10-1~deb12u2 for CVE-2026-143951, both HIGH).
 # Debian's `chromium` is on PATH and is the first match in
 # myscraper/internal/chromium/exec.go's lookup, so no third-party
 # apt source or apt-key is required. The apt version is intentionally
 # NOT pinned so `apt-get upgrade` can roll forward with Debian
 # security updates; only the base image is digest-pinned.
+ARG APT_REFRESH=2026-12-10
 RUN apt-get update && \
     apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
