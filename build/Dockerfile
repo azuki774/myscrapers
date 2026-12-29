@@ -51,7 +51,7 @@ FROM ${RUNTIME_BASE} AS runtime
 # apt source or apt-key is required. The apt version is intentionally
 # NOT pinned so `apt-get upgrade` can roll forward with Debian
 # security updates; only the base image is digest-pinned.
-ARG APT_REFRESH=2026-12-10
+ARG APT_REFRESH=2026-12-30
 RUN apt-get update && \
     apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
