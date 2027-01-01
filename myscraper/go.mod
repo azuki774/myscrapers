@@ -8,7 +8,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/credentials v1.19.22
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.103.2
 	github.com/mxschmitt/playwright-go v0.6401.0
-	golang.org/x/net v0.64.0
+	golang.org/x/net v0.65.0
 )
 
 require (
