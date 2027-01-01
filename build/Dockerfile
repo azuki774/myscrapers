@@ -8,8 +8,8 @@
 #     -H "Authorization: Bearer ${token}" \
 #     -H 'Accept: application/vnd.docker.distribution.manifest.list.v2+json' \
 #     | grep -i docker-content-digest
-ARG GO_BASE=golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
-ARG RUNTIME_BASE=debian:bookworm-slim@sha256:0104b334637a5f19aa9c983a91b54c89887c0984081f2068983107a6f6c21eeb
+ARG GO_BASE=golang:1.26-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0
+ARG RUNTIME_BASE=debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 FROM ${GO_BASE} AS builder
 WORKDIR /src
@@ -33,11 +33,11 @@ RUN CGO_ENABLED=0 \
 
 # Pre-download the Playwright Node driver so the runtime image does not
 # need Go or network access to install it. The driver version must match
-# playwright-go's expectation (v1.62.1 for playwright-go v0.6201.0).
+# playwright-go's expectation (v1.64.1 for playwright-go v0.6401.0).
 # We only download the driver, not browsers - the runtime image uses system chromium.
 # The --version flag exits cleanly after the driver is downloaded.
 ENV PLAYWRIGHT_DRIVER_PATH=/out/playwright-driver
-RUN go run github.com/mxschmitt/playwright-go/cmd/playwright@v0.6201.0 --version
+RUN go run github.com/mxschmitt/playwright-go/cmd/playwright@v0.6401.0 --version
 
 FROM ${RUNTIME_BASE} AS runtime
 
@@ -51,7 +51,7 @@ FROM ${RUNTIME_BASE} AS runtime
 # apt source or apt-key is required. The apt version is intentionally
 # NOT pinned so `apt-get upgrade` can roll forward with Debian
 # security updates; only the base image is digest-pinned.
-ARG APT_REFRESH=2026-12-30
+ARG APT_REFRESH=2027-01-01
 RUN apt-get update && \
     apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
