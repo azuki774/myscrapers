@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.7
+# syntax=docker/dockerfile:1.29
 
 # Base images are pinned to immutable digests for reproducible builds.
 # Refresh via:
