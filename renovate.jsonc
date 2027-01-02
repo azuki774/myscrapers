@@ -19,6 +19,7 @@
       "matchManagers": ["github-actions"],
       // Automerge only action/workflow dependencies, not runtime or runner version updates.
       "matchDepTypes": ["action", "workflow"],
+      "matchUpdateTypes": ["digest", "pin", "patch", "minor"],
       "automerge": true
     }
   ]
